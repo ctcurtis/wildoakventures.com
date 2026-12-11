@@ -107,7 +107,7 @@ h1 {
   font-family: var(--serif);
   font-weight: 400;
   font-size: clamp(3rem, 9vw, 7rem);
-  line-height: 1.04;
+  line-height: 1.08;
   letter-spacing: -0.025em;
   text-wrap: balance;
 }
