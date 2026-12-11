@@ -1,0 +1,191 @@
+/* Wild Oak Ventures: one-page site. Colours are sampled from the logo. */
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("fonts/fraunces.woff2") format("woff2");
+  font-weight: 300 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Jost";
+  src: url("fonts/jost.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --green: #283a2b;
+  --green-deep: #1d2b20;
+  --cream: #ece5cc;
+  --cream-soft: #d3ccb1;
+  --cream-dim: rgba(236, 229, 204, 0.72);
+  --ring-x: 72%;
+  --ring-y: 50%;
+  --serif: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --sans: "Jost", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  color: var(--cream);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  background-color: var(--green);
+  /* Static growth rings: shown when JavaScript is off. */
+  background-image:
+    radial-gradient(circle at var(--ring-x) var(--ring-y), transparent 0, rgba(29, 43, 32, 0) 30%, rgba(29, 43, 32, 0.55) 100%),
+    repeating-radial-gradient(circle at var(--ring-x) var(--ring-y),
+      transparent 0 22px, rgba(236, 229, 204, 0.07) 22px 23px);
+  background-attachment: fixed;
+}
+
+.js-rings body { background-image:
+    radial-gradient(circle at var(--ring-x) var(--ring-y), transparent 0, rgba(29, 43, 32, 0) 30%, rgba(29, 43, 32, 0.55) 100%); }
+
+.rings {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.card, .foot { position: relative; z-index: 1; }
+
+.card {
+  align-self: center;
+  width: min(100% - 3rem, 72rem);
+  margin: 0 auto;
+  padding: clamp(3rem, 8vh, 6rem) 0 2rem;
+}
+
+.mark {
+  display: block;
+  width: clamp(96px, 11vw, 144px);
+  height: auto;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(236, 229, 204, 0.28), 0 18px 40px -18px rgba(0, 0, 0, 0.6);
+  margin-bottom: clamp(1.75rem, 4vh, 2.75rem);
+}
+
+.eyebrow, .label {
+  margin: 0 0 0.9rem;
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--cream-soft);
+}
+
+h1 {
+  margin: 0;
+  max-width: 11ch;
+  font-family: var(--serif);
+  font-weight: 380;
+  font-size: clamp(3rem, 9vw, 7rem);
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+  font-variation-settings: "opsz" 144;
+  text-wrap: balance;
+}
+
+.lede {
+  margin: clamp(1.25rem, 3vh, 1.75rem) 0 0;
+  max-width: 34ch;
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  line-height: 1.45;
+  color: var(--cream-dim);
+  text-wrap: pretty;
+}
+
+.contact { margin-top: clamp(2.25rem, 6vh, 3.5rem); }
+.label { margin-bottom: 0.75rem; }
+
+.contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.email, .copy {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.email {
+  padding: 0 1.4rem;
+  background: var(--cream);
+  color: var(--green-deep);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.email:hover { background: #fff8e2; }
+
+.copy {
+  padding: 0 1.15rem;
+  border: 1px solid rgba(236, 229, 204, 0.45);
+  background: transparent;
+  color: var(--cream);
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+.copy:hover { border-color: var(--cream); background: rgba(236, 229, 204, 0.08); }
+
+.email:focus-visible, .copy:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 4px;
+}
+
+.status {
+  min-height: 1.5em;
+  margin: 0.6rem 0 0 0.25rem;
+  font-size: 0.875rem;
+  color: var(--cream-soft);
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  width: min(100% - 3rem, 72rem);
+  margin: 0 auto;
+  padding: 1.25rem 0 max(1.5rem, env(safe-area-inset-bottom));
+  border-top: 1px solid rgba(236, 229, 204, 0.14);
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  color: var(--cream-dim);
+}
+.foot p { margin: 0; }
+
+@media (max-width: 720px) {
+  :root { --ring-x: 85%; --ring-y: 18%; }
+  .card { padding-top: 2.5rem; }
+  h1 { font-size: clamp(2.75rem, 14vw, 4.25rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .email, .copy { transition: none; }
+}
