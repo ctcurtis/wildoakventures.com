@@ -1,9 +1,9 @@
 /* Wild Oak Ventures: one-page site. Colours are sampled from the logo. */
 
 @font-face {
-  font-family: "Fraunces";
-  src: url("fonts/fraunces.woff2") format("woff2");
-  font-weight: 300 600;
+  font-family: "Libre Caslon Text";
+  src: url("fonts/caslon.woff2") format("woff2");
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
@@ -23,7 +23,7 @@
   --cream-dim: rgba(236, 229, 204, 0.72);
   --ring-x: 72%;
   --ring-y: 50%;
-  --serif: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --serif: "Libre Caslon Text", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
   --sans: "Jost", "Avenir Next", "Segoe UI", system-ui, sans-serif;
 }
 
@@ -105,11 +105,10 @@ h1 {
   margin: 0;
   max-width: 11ch;
   font-family: var(--serif);
-  font-weight: 380;
+  font-weight: 400;
   font-size: clamp(3rem, 9vw, 7rem);
-  line-height: 0.94;
+  line-height: 1.08;
   letter-spacing: -0.025em;
-  font-variation-settings: "opsz" 144;
   text-wrap: balance;
 }
 
@@ -121,6 +120,9 @@ h1 {
   color: var(--cream-dim);
   text-wrap: pretty;
 }
+
+.nowrap { white-space: nowrap; }
+.hero .name { margin: 0 0 1.1rem; }
 
 .cta {
   align-self: flex-start;
@@ -156,11 +158,10 @@ h1 {
   margin: 0;
   max-width: 20ch;
   font-family: var(--serif);
-  font-weight: 360;
+  font-weight: 400;
   font-size: clamp(2rem, 4.2vw, 3.25rem);
   line-height: 1.08;
   letter-spacing: -0.02em;
-  font-variation-settings: "opsz" 144;
   text-wrap: balance;
 }
 .body {
@@ -190,10 +191,9 @@ h1 {
 .pillars h3 {
   margin: 0.9rem 0 0.75rem;
   font-family: var(--serif);
-  font-weight: 380;
+  font-weight: 400;
   font-size: clamp(1.75rem, 2.6vw, 2.25rem);
   letter-spacing: -0.015em;
-  font-variation-settings: "opsz" 144;
 }
 .pillars p { margin: 0; color: var(--cream-dim); line-height: 1.6; text-wrap: pretty; }
 
@@ -205,6 +205,7 @@ h1 {
   .hero > :nth-child(2) { animation-delay: 120ms; }
   .hero > :nth-child(3) { animation-delay: 240ms; }
   .hero > :nth-child(4) { animation-delay: 360ms; }
+  .hero > :nth-child(5) { animation-delay: 480ms; }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 

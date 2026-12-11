@@ -8,7 +8,7 @@ One static page. No build step, no tracking, no ads.
 | `styles.css` | Colours (sampled from the logo), fonts, layout |
 | `rings.js` | The growth-ring animation and the "Copy address" button. Optional: the page works without it |
 | `img/` | Logo, favicons, and `og.png` (the picture shown when the link is shared) |
-| `fonts/` | Fraunces and Jost, self-hosted (SIL Open Font License) |
+| `fonts/` | Libre Caslon Text and Jost, self-hosted (SIL Open Font License) |
 
 ## Common edits
 - **Change the description or email:** edit `index.html`. The email appears in the `mailto:` link, the visible link text, and the `Organization` block in `<head>`. The description appears in the visible text and in three `description` tags.
