@@ -30,7 +30,8 @@
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
   margin: 0;
@@ -64,13 +65,21 @@ body {
   pointer-events: none;
 }
 
-.card, .foot { position: relative; z-index: 1; }
+.page, .foot { position: relative; z-index: 1; }
 
-.card {
-  align-self: center;
+.page {
   width: min(100% - 3rem, 72rem);
   margin: 0 auto;
-  padding: clamp(3rem, 8vh, 6rem) 0 2rem;
+}
+
+/* Hero fills the first screen. */
+.hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(3rem, 8vh, 6rem) 0;
 }
 
 .mark {
@@ -82,7 +91,7 @@ body {
   margin-bottom: clamp(1.75rem, 4vh, 2.75rem);
 }
 
-.eyebrow, .label {
+.label {
   margin: 0 0 0.9rem;
   font-family: var(--sans);
   font-size: 0.8125rem;
@@ -113,8 +122,91 @@ h1 {
   text-wrap: pretty;
 }
 
-.contact { margin-top: clamp(2.25rem, 6vh, 3.5rem); }
-.label { margin-bottom: 0.75rem; }
+.cta {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  margin-top: clamp(2rem, 5vh, 3rem);
+  padding: 0 0.1rem;
+  border-bottom: 1px solid rgba(236, 229, 204, 0.45);
+  color: var(--cream);
+  font-size: 1.0625rem;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition: border-color 160ms ease;
+}
+.cta span { transition: transform 200ms ease; }
+.cta:hover { border-color: var(--cream); }
+.cta:hover span { transform: translateX(4px); }
+.cta:focus-visible { outline: 2px solid var(--cream); outline-offset: 6px; }
+
+/* Sections: label on the left, content on the right, thin rule above. */
+.block {
+  display: grid;
+  grid-template-columns: minmax(10rem, 15rem) 1fr;
+  gap: 1.5rem 3rem;
+  padding: clamp(4rem, 12vh, 8rem) 0;
+  border-top: 1px solid rgba(236, 229, 204, 0.16);
+}
+.block .label { margin: 0.55rem 0 0; }
+
+.statement {
+  margin: 0;
+  max-width: 20ch;
+  font-family: var(--serif);
+  font-weight: 360;
+  font-size: clamp(2rem, 4.2vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  font-variation-settings: "opsz" 144;
+  text-wrap: balance;
+}
+.body {
+  margin: 1.5rem 0 0;
+  max-width: 44ch;
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  line-height: 1.6;
+  color: var(--cream-dim);
+  text-wrap: pretty;
+}
+
+.pillars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem;
+}
+.pillars li { padding-top: 1.25rem; border-top: 1px solid rgba(236, 229, 204, 0.16); }
+.num {
+  display: block;
+  font-size: 0.8125rem;
+  letter-spacing: 0.2em;
+  color: var(--cream-soft);
+}
+.pillars h3 {
+  margin: 0.9rem 0 0.75rem;
+  font-family: var(--serif);
+  font-weight: 380;
+  font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+  letter-spacing: -0.015em;
+  font-variation-settings: "opsz" 144;
+}
+.pillars p { margin: 0; color: var(--cream-dim); line-height: 1.6; text-wrap: pretty; }
+
+.contact .contact-row { margin-top: 2rem; }
+
+/* One quiet entrance on arrival; the page is fully visible without it. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero > * { animation: rise 900ms cubic-bezier(.2,.7,.2,1) both; }
+  .hero > :nth-child(2) { animation-delay: 120ms; }
+  .hero > :nth-child(3) { animation-delay: 240ms; }
+  .hero > :nth-child(4) { animation-delay: 360ms; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
 .contact-row {
   display: flex;
@@ -139,7 +231,9 @@ h1 {
   background: var(--cream);
   color: var(--green-deep);
   font-weight: 500;
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
+  line-height: 1.3;
+  padding-block: 0.7rem;
 }
 .email:hover { background: #fff8e2; }
 
@@ -180,12 +274,20 @@ h1 {
 }
 .foot p { margin: 0; }
 
+@media (max-width: 900px) {
+  .block { grid-template-columns: 1fr; }
+  .block .label { margin: 0; }
+}
+@media (max-width: 1024px) {
+  .pillars { grid-template-columns: 1fr; gap: 2rem; }
+}
 @media (max-width: 720px) {
   :root { --ring-x: 85%; --ring-y: 18%; }
-  .card { padding-top: 2.5rem; }
+  .hero { padding-top: 2.5rem; }
   h1 { font-size: clamp(2.75rem, 14vw, 4.25rem); }
+  .pillars { grid-template-columns: 1fr; gap: 2rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .email, .copy { transition: none; }
+  .email, .copy, .cta, .cta span { transition: none; }
 }
