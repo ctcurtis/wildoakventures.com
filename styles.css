@@ -278,6 +278,9 @@ h1 {
   .block { grid-template-columns: 1fr; }
   .block .label { margin: 0; }
 }
+@media (max-width: 1024px) {
+  .pillars { grid-template-columns: 1fr; gap: 2rem; }
+}
 @media (max-width: 720px) {
   :root { --ring-x: 85%; --ring-y: 18%; }
   .hero { padding-top: 2.5rem; }
