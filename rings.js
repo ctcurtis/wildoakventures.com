@@ -16,7 +16,7 @@
       navigator.clipboard.writeText(address).then(function () {
         statusEl.textContent = "Address copied.";
       }, function () {
-        statusEl.textContent = "Couldn’t copy. The address is shown above.";
+        statusEl.textContent = "Couldn’t copy. The address is shown on this page.";
       });
       clearTimeout(clearTimer);
       clearTimer = setTimeout(function () { statusEl.textContent = ""; }, 4000);
@@ -207,7 +207,9 @@
     touchTimer = setTimeout(release, 450);
   }, { passive: true });
   window.addEventListener("pointercancel", release, { passive: true });
-  document.documentElement.addEventListener("pointerleave", release);
+  document.documentElement.addEventListener("pointerleave", function (e) {
+    if (e.pointerType !== "touch") release();
+  });
   window.addEventListener("blur", release);
 
   // Keyboard: focusing the contact controls draws the grain toward them.
@@ -259,6 +261,6 @@
   if (!reduceMQ.matches) kick();
   // If animation frames are throttled (background tab), finish growing anyway.
   setTimeout(function () {
-    if (intro < 1) { introStart = -1e9; kick(); }
+    if (intro < 1) { introStart = -1e9; intro = 1; draw(); kick(); }
   }, 2500);
 })();
